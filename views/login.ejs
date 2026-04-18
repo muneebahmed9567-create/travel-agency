@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - Travel Agency</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, sans-serif; background:#f5f5f5; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+.login-box { background:white; padding:40px; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.1); width:400px; }
+.red-bar { height:5px; background:#E53E3E; border-radius:10px 10px 0 0; margin:-40px -40px 30px -40px; }
+.logo { text-align:center; margin-bottom:30px; }
+.logo h1 { color:#E53E3E; font-size:28px; }
+.logo p { color:#666; font-size:14px; }
+.form-group { margin-bottom:20px; }
+label { display:block; margin-bottom:5px; color:#333; font-weight:bold; font-size:14px; }
+input { width:100%; padding:12px; border:2px solid #ddd; border-radius:6px; font-size:14px; }
+input:focus { outline:none; border-color:#E53E3E; }
+.btn { width:100%; padding:12px; background:#E53E3E; color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer; font-weight:bold; }
+.btn:hover { background:#C53030; }
+.error { background:#fee; color:#E53E3E; padding:10px; border-radius:6px; margin-bottom:20px; font-size:14px; }
+.link { text-align:center; margin-top:20px; font-size:14px; }
+.link a { color:#E53E3E; text-decoration:none; font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="login-box">
+  <div class="red-bar"></div>
+  <div class="logo">
+    <h1>✈ Travel Portal</h1>
+    <p>Agent Login Panel</p>
+  </div>
+  <% if(error && error.length > 0) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+  <form method="POST" action="/login">
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+    </div>
+    <button type="submit" class="btn">LOGIN</button>
+  </form>
+  <div class="link">
+    <p>New agency? <a href="/register">Register here</a></p>
+  </div>
+</div>
+</body>
+</html>
